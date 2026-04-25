@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                
+
                 // Trigger number counter animation if it has stats
                 if (entry.target.id === 'about') {
                     animateNumbers();
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
         numbersAnimated = true;
 
         const statValues = document.querySelectorAll('.stat-value');
-        
+
         statValues.forEach(stat => {
             const target = parseInt(stat.getAttribute('data-target'));
             const duration = 2000; // ms
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const progress = frame / totalFrames;
                 // Ease out quad
                 const currentCount = Math.round(target * (1 - (1 - progress) * (1 - progress)));
-                
+
                 stat.innerText = currentCount;
 
                 if (frame === totalFrames) {
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const rect = panel.getBoundingClientRect();
             // Only parallax if in viewport
             if (rect.top < window.innerHeight && rect.bottom > 0) {
-                 panel.style.transform = `translate(${mouseX * 10}px, ${mouseY * 10}px)`;
+                panel.style.transform = `translate(${mouseX * 10}px, ${mouseY * 10}px)`;
             }
         });
     });
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
             this.chars = '!<>-_\\\\/[]{}—=+*^?#________';
             this.update = this.update.bind(this);
         }
-        
+
         setText(newText) {
             const oldText = this.el.innerText;
             const length = Math.max(oldText.length, newText.length);
@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
             this.update();
             return promise;
         }
-        
+
         update() {
             let output = '';
             let complete = 0;
@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 this.frame++;
             }
         }
-        
+
         randomChar() {
             return this.chars[Math.floor(Math.random() * this.chars.length)];
         }
